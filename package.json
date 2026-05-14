@@ -1,0 +1,43 @@
+{
+  "name": "cities-skylines-2-autoinstaller",
+  "version": "0.1.0",
+  "description": "Windows GUI app to copy Cities Skylines 2 assets into the proper installation folders.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.citiesskylines2.autoinstaller",
+    "productName": "Cities Skylines 2 AutoInstaller",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme,*.map}",
+      "!**/*.log"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "sign": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    }
+  },
+  "author": "agoldensoul",
+  "license": "MIT"
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cities Skylines 2 AutoInstaller</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111;
+      --card: #1f1f1f;
+      --text: #f0f0f0;
+      --muted: #a0a0a0;
+      --input: #161616;
+      --border: #2a2a2a;
+      --button: #3a80ff;
+      --button-hover: #3067d3;
+    }
+
+    :root[data-theme='light'] {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f1f29;
+      --muted: #6f7886;
+      --input: #f2f4f9;
+      --border: #d7dce6;
+      --button: #0f62fe;
+      --button-hover: #0053cb;
+    }
+
+    :root[data-theme='sunset'] {
+      color-scheme: dark;
+      --bg: #1c1128;
+      --card: #2d1b40;
+      --text: #f6e6d6;
+      --muted: #c6a899;
+      --input: #2b1e36;
+      --border: #4a2f57;
+      --button: #ff8c42;
+      --button-hover: #e77b21;
+    }
+
+    body {
+      font-family: Segoe UI, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .card {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: 18px;
+    }
+
+    button {
+      background: #3a80ff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 10px 16px;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #3067d3;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #a0a0a0;
+    }
+
+    .path-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .path-value {
+      flex: 1;
+      font-size: 14px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      min-height: 42px;
+      padding: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .theme-select {
+      width: 100%;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      padding: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: 18px;
+    }
+
+    button {
+      background: var(--button);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 10px 16px;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+    }
+
+    .status {
+      font-size: 13px;
+      min-height: 42px;
+      padding: 10px;
+      background: #121212;
+      border: 1px solid #2d2d2d;
+      border-radius: 10px;
+      color: #c8c8c8;
+      margin-top: 8px;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: #b0b0b0;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .contact {
+      font-size: 12px;
+      color: #9cb2d1;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cities Skylines 2 AutoInstaller</h1>
+  <div class="card">
+    <p>Select the folder containing your Cities Skylines 2 assets and the Cities Skylines 2 installation folder.</p>
+
+    <div class="path-row">
+      <div style="flex: 1;">
+        <label>Asset source folder</label>
+        <div id="sourcePath" class="path-value">No folder selected</div>
+      </div>
+      <button id="selectSource">Choose Source</button>
+    </div>
+
+    <div class="path-row">
+      <div style="flex: 1;">
+        <label>App theme</label>
+        <select id="themeSelect" class="theme-select">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="sunset">Sunset</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="path-row">
+      <div style="flex: 1;">
+        <label>Steam library folder (optional)</label>
+        <div id="steamPath" class="path-value">No folder selected</div>
+      </div>
+      <button id="selectSteam">Choose Steam Folder</button>
+    </div>
+
+    <div class="path-row">
+      <div style="flex: 1;">
+        <label>Cities Skylines 2 installation folder</label>
+        <div id="targetPath" class="path-value">No folder selected</div>
+      </div>
+      <button id="selectTarget">Choose Cities Skylines 2 Folder</button>
+    </div>
+
+    <button id="installBtn" style="width: 100%; margin-top: 12px;">Install Assets</button>
+    <div id="status" class="status">Ready.</div>
+    <div class="disclaimer">This application is provided only for the intended legal use of copying Cities Skylines 2 asset files into the proper installation folder. Do not use this app for any other purpose.</div>
+    <div class="contact">Author / Discord: agoldensoul</div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
